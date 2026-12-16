@@ -124,6 +124,67 @@ nav .btn{min-height:42px;padding:6px 16px}
   @keyframes draw{to{stroke-dashoffset:0}}
 }
 
+/* connect */
+.connect{background:var(--s1);border-block:1px solid var(--line)}
+.chead{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between}
+.chead>div:first-child{display:grid;gap:16px}
+.seg{flex:none;display:inline-flex;padding:4px;border-radius:999px;background:var(--night);border:1px solid var(--line)}
+.seg button{font:inherit;font-weight:700;font-size:15px;color:#C9D2E1;background:none;border:0;border-radius:999px;padding:8px 22px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--optic);color:var(--night)}
+.cstage{display:grid;grid-template-columns:auto minmax(80px,200px) auto;justify-content:center;align-items:center;gap:clamp(12px,3vw,40px);margin-top:48px}
+.cstage .phone{width:270px}
+.cstage .screen{min-height:480px;align-content:start}
+.plabel{text-align:center;font-size:14px;font-weight:700;color:var(--muted);margin-top:14px}
+.lane{position:relative;height:60px;display:grid;place-items:center}
+.lane::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #2E4A6E}
+.token{position:relative;background:var(--optic);color:var(--night);font-weight:800;letter-spacing:.12em;font-size:14px;padding:8px 12px;border-radius:10px;opacity:0}
+.ptitle{font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.15}
+.back{font-size:12px;font-weight:700;color:var(--sky)}
+.nrow{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--s2);position:relative}
+.nrow .ic{width:28px;height:28px;border-radius:9px;background:var(--s4);flex:none}
+.nrow small{display:block;color:var(--muted);font-size:11.5px}
+.hl{outline:2px solid var(--optic);outline-offset:2px}
+.codebox{background:var(--s3);border-radius:16px;padding:16px 0;text-align:center;font-size:30px;font-weight:800;letter-spacing:.24em;color:var(--optic);font-variant-numeric:tabular-nums}
+.pills{display:flex;gap:8px}
+.pills span{flex:1;text-align:center;padding:10px;border-radius:999px;font-weight:700;background:var(--s4);position:relative}
+.pills .go{background:var(--optic);color:var(--night);font-weight:800}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.boxes span{aspect-ratio:3/4;border-radius:10px;background:var(--s3);border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:18px}
+.boxes i{font-style:normal}
+.snack{background:var(--chalk);color:var(--night);border-radius:12px;padding:10px 12px;font-weight:700}
+.check{display:flex;gap:8px;align-items:flex-start;padding:10px;border-radius:12px;background:var(--s3)}
+.dim{opacity:.4}
+.tap::after{content:"";position:absolute;right:14px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:rgba(212,242,74,.3);border:2px solid var(--optic);pointer-events:none}
+.pills .tap::after{right:50%;margin-right:-13px}
+#connect[data-who="coach"] .w-parent,#connect[data-who="parent"] .w-coach,.cv[hidden]{display:none!important}
+.csteps{list-style:none;margin:44px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1080px}
+.csteps button{width:100%;height:100%;text-align:left;font:inherit;font-size:15px;color:#C9D2E1;background:var(--night);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;display:grid;gap:6px;align-content:start;position:relative;overflow:hidden}
+.csteps b{color:var(--muted);font-size:13px}
+.csteps button[aria-current="step"]{border-color:var(--optic);color:var(--chalk)}
+.csteps button[aria-current="step"] b{color:var(--optic)}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--optic)}
+.cfoot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center;margin-top:20px;text-align:center}
+.pp{font:inherit;font-weight:700;font-size:14px;color:var(--chalk);background:none;border:1.5px solid #5D6A84;border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+  #connect[data-step="2"] .token{animation:fly 2.6s ease-in-out .5s forwards}
+  .tap::after{animation:tap 1.3s ease-out infinite}
+  .boxes i{opacity:0;animation:pop .2s ease-out forwards}
+  .boxes span:nth-child(1) i{animation-delay:.4s}.boxes span:nth-child(2) i{animation-delay:.65s}.boxes span:nth-child(3) i{animation-delay:.9s}
+  .boxes span:nth-child(4) i{animation-delay:1.15s}.boxes span:nth-child(5) i{animation-delay:1.4s}.boxes span:nth-child(6) i{animation-delay:1.65s}
+  #connect.playing .csteps button[aria-current="step"] .bar{animation:fill var(--dur,3.6s) linear forwards}
+  @keyframes fly{0%{opacity:0;transform:translateX(-90px)}20%,80%{opacity:1}100%{opacity:0;transform:translateX(90px)}}
+  @keyframes tap{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes fill{to{width:100%}}
+}
+@media(prefers-reduced-motion:reduce){#connect[data-step="2"] .token{opacity:1}}
+@media(max-width:900px){.csteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .cstage{grid-template-columns:auto}.lane{display:none}
+  #connect[data-step="1"] .rphone,#connect[data-step="2"] .rphone,#connect[data-step="3"] .lphone,#connect[data-step="4"] .lphone{display:none}
+}
+@media(max-width:480px){.csteps{grid-template-columns:minmax(0,1fr)}}
+
 /* recap */
 .recap{background:linear-gradient(180deg,var(--night),#0E1628)}
 .stories{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 20px;margin-top:40px}
@@ -286,6 +347,117 @@ footer .mailto{color:#C9D2E1}
   </div>
 </section>
 
+<section class="band connect" id="connect" data-step="1" data-who="coach">
+  <div class="wrap">
+    <div class="chead">
+      <div>
+        <h2>Connect in a minute.</h2>
+        <p class="lead">Sam shares a one-time code. The coach or parent types it in. That's the whole setup.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Show the steps for">
+        <button type="button" data-who="coach" aria-pressed="true">Coach</button>
+        <button type="button" data-who="parent" aria-pressed="false">Parent</button>
+      </div>
+    </div>
+
+    <div class="cstage" aria-hidden="true">
+      <div class="lphone">
+        <div class="phone"><div class="screen">
+          <div class="sb"><span>9:41</span><span>●●●</span></div>
+          <div class="cv" data-on="1" style="display:grid;gap:10px">
+            <div class="ptitle">Profile</div>
+            <div class="row"><span class="av" style="background:var(--optic)">S</span><div><b>Sam</b><div class="k">Intermediate, all-court</div></div></div>
+            <div class="nrow"><span class="ic"></span><div><b>Playbook</b><small>8 of 24 plays</small></div></div>
+            <div class="nrow hl tap"><span class="ic"></span><div><b>Share with parent or coach</b><small>Invite code · 0 connected</small></div></div>
+            <div class="nrow"><span class="ic"></span><div><b>Settings</b><small>Appearance, notifications, security</small></div></div>
+          </div>
+          <div class="cv" data-on="2 3" style="display:grid;gap:10px">
+            <div class="back">‹ Profile</div>
+            <div class="ptitle">Share with parent or coach</div>
+            <div class="codebox">K7P2QX</div>
+            <div class="pills"><span>Copy</span><span class="go tap">Share</span></div>
+            <div class="k">Each code works once. Get a new one for each person.</div>
+            <div class="k" style="margin-top:8px">Connected to</div>
+            <div class="k">No one yet</div>
+          </div>
+          <div class="cv" data-on="4" style="display:grid;gap:10px">
+            <div class="back">‹ Profile</div>
+            <div class="ptitle">Share with parent or coach</div>
+            <div class="pills"><span class="go">Get invite code</span></div>
+            <div class="k">Each code works once. Get a new one for each person.</div>
+            <div class="k" style="margin-top:8px">Connected to</div>
+            <div class="att hl w-coach"><span class="av" style="background:var(--sky)">A</span><div><b>Alex</b><div class="k">Coach</div></div></div>
+            <div class="att hl w-parent"><span class="av" style="background:#FF8FA3">J</span><div><b>Jordan</b><div class="k">Parent</div></div></div>
+          </div>
+        </div></div>
+        <div class="plabel">Sam's phone</div>
+      </div>
+
+      <div class="lane"><span class="token">K7P2QX</span></div>
+
+      <div class="rphone">
+        <div class="phone"><div class="screen">
+          <div class="sb"><span>9:41</span><span>●●●</span></div>
+          <!-- coach -->
+          <div class="cv w-coach" data-on="1 2" style="display:grid;gap:10px">
+            <div class="ptitle">Roster</div>
+            <div class="pills"><span class="go">+ Add player</span></div>
+            <div class="att"><span class="av" style="background:#FF8FA3">JL</span><div><b>Jamie</b><div class="k">Trained yesterday</div></div></div>
+            <div class="att"><span class="av" style="background:var(--sky)">MR</span><div><b>Mia</b><div class="k">No sessions in 10 days</div></div></div>
+          </div>
+          <div class="cv w-coach" data-on="3" style="display:grid;gap:12px">
+            <div class="ptitle">Add a player</div>
+            <div class="k">Enter the code from their Profile → Share with parent or coach.</div>
+            <div class="boxes"><span><i>K</i></span><span><i>7</i></span><span><i>P</i></span><span><i>2</i></span><span><i>Q</i></span><span><i>X</i></span></div>
+            <div class="pills"><span class="go">Connect</span></div>
+          </div>
+          <div class="cv w-coach" data-on="4" style="display:grid;gap:10px">
+            <div class="ptitle">Roster</div>
+            <div class="pills"><span class="go">+ Add player</span></div>
+            <div class="att hl"><span class="av" style="background:var(--optic)">S</span><div><b>Sam</b><div class="k">Just connected</div></div></div>
+            <div class="att"><span class="av" style="background:#FF8FA3">JL</span><div><b>Jamie</b><div class="k">Trained yesterday</div></div></div>
+            <div class="att"><span class="av" style="background:var(--sky)">MR</span><div><b>Mia</b><div class="k">No sessions in 10 days</div></div></div>
+            <div class="snack">Sam added</div>
+          </div>
+          <!-- parent -->
+          <div class="cv w-parent" data-on="1 2" style="display:grid;gap:10px">
+            <div class="ptitle">Overview</div>
+            <div class="card" style="display:grid;gap:8px">
+              <b>Connect to your child's journal</b>
+              <div class="k">Ask your child for their invite code.</div>
+            </div>
+            <div class="pills"><span class="go">Add your child</span></div>
+          </div>
+          <div class="cv w-parent" data-on="3" style="display:grid;gap:12px">
+            <div class="ptitle">Add your child</div>
+            <div class="k">On your child's phone: Profile → Share with parent or coach. Enter the code here.</div>
+            <div class="boxes"><span><i>K</i></span><span><i>7</i></span><span><i>P</i></span><span><i>2</i></span><span><i>Q</i></span><span><i>X</i></span></div>
+            <div class="pills"><span class="go">Connect</span></div>
+          </div>
+          <div class="cv w-parent" data-on="4" style="display:grid;gap:12px">
+            <div class="ptitle">Approve Sam's account</div>
+            <div class="k">Sam is under 13, so a parent approves the account before Sam can use the journal.</div>
+            <div class="check"><span class="tick on"></span><div style="font-size:12.5px">I'm Sam's parent or guardian and I approve their Courtside account.</div></div>
+            <div class="pills"><span>Not now</span><span class="go tap">Approve</span></div>
+          </div>
+        </div></div>
+        <div class="plabel"><span class="w-coach">Coach's phone</span><span class="w-parent">Parent's phone</span></div>
+      </div>
+    </div>
+
+    <ol class="csteps">
+      <li><button type="button" data-s="1" aria-current="step"><b>1. Sam</b>Opens Profile and taps Share with parent or coach.<span class="bar"></span></button></li>
+      <li><button type="button" data-s="2"><b>2. Sam</b><span>Taps Get invite code, then Share to send it to <span class="w-coach">the coach</span><span class="w-parent">a parent</span>.</span><span class="bar"></span></button></li>
+      <li><button type="button" data-s="3"><b>3. <span class="w-coach">Coach</span><span class="w-parent">Parent</span></b><span class="w-coach">Opens Roster, taps Add player and types the code.</span><span class="w-parent">Opens Overview, taps Add your child and types the code.</span><span class="bar"></span></button></li>
+      <li><button type="button" data-s="4"><b>4. Connected</b><span class="w-coach">Taps Connect. Sam joins the roster.</span><span class="w-parent">Taps Connect. If Sam is under 13, the parent approves the account first.</span><span class="bar"></span></button></li>
+    </ol>
+    <div class="cfoot">
+      <button type="button" class="pp" id="cpp">Pause</button>
+      <p class="note">Each code works once, so Sam gets a new one for each person. Sam can remove a connection any time from the same screen.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band week">
   <div class="wrap">
     <h2>How a week works</h2>
@@ -427,6 +599,45 @@ footer .mailto{color:#C9D2E1}
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('.draw').forEach((p) => { p.style.strokeDashoffset = 0; });
   }
+}
+{
+  // "Connect in a minute": steps 1-4 loop while on screen; any step click or Pause stops it.
+  const sec = document.getElementById('connect');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 3600;
+  const stepBtns = [...sec.querySelectorAll('.csteps button')];
+  const pp = document.getElementById('cpp');
+  let step = 1, timer = null, playing = false, inView = false, userStopped = reduce;
+  sec.style.setProperty('--dur', DUR + 'ms');
+
+  function show(n) {
+    step = n;
+    sec.dataset.step = n;
+    sec.querySelectorAll('.cv').forEach((v) => { v.hidden = !v.dataset.on.split(' ').includes(String(n)); });
+    stepBtns.forEach((b) => {
+      if (+b.dataset.s === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      const bar = b.querySelector('.bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    });
+  }
+  function tick() { show(step % 4 + 1); }
+  function play() { if (playing) return; playing = true; sec.classList.add('playing'); pp.textContent = 'Pause'; show(step); timer = setInterval(tick, DUR); }
+  function stop() { playing = false; sec.classList.remove('playing'); pp.textContent = 'Play'; clearInterval(timer); }
+
+  pp.addEventListener('click', () => { if (playing) { userStopped = true; stop(); } else { userStopped = false; play(); } });
+  stepBtns.forEach((b) => b.addEventListener('click', () => { userStopped = true; stop(); show(+b.dataset.s); }));
+  sec.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    sec.dataset.who = b.dataset.who;
+    sec.querySelectorAll('.seg button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    show(playing ? 1 : step);
+    if (playing) { clearInterval(timer); timer = setInterval(tick, DUR); }
+  }));
+
+  show(1);
+  if (reduce) pp.textContent = 'Play';
+  new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    if (inView && !userStopped) play(); else if (!inView && playing) stop();
+  }, { threshold: 0.35 }).observe(sec);
 }
 </script>
 </body>
